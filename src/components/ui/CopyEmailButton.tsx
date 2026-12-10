@@ -34,7 +34,7 @@ export function CopyEmailButton({
     <button
       type="button"
       onClick={handleCopy}
-      className={`inline-flex min-h-[44px] sm:min-h-[40px] items-center justify-center gap-2 rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-800 whitespace-nowrap shrink-0 transition-colors hover:bg-slate-50 hover:border-slate-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 ${className}`}
+      className={`inline-flex min-h-[44px] sm:min-h-[42px] items-center justify-center gap-2 rounded-lg border border-[#D4CFC6] bg-white px-4 py-2 text-sm font-medium text-[#09192D] whitespace-nowrap shrink-0 transition-colors hover:bg-[#FAF8F4] hover:border-[#B8B1A6] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3B42DF] ${className}`}
     >
       {copied ? (
         <>

@@ -27,14 +27,14 @@ interface ExternalLinkButtonProps extends BaseProps {
 
 const variantClasses: Record<ButtonVariant, string> = {
   primary:
-    'bg-indigo-700 text-white hover:bg-indigo-800 active:bg-indigo-900 border border-transparent shadow-xs',
+    'bg-[#3B42DF] text-white hover:bg-[#2E34C4] active:bg-[#252AA6] border border-transparent',
   secondary:
-    'bg-white text-slate-900 border border-slate-300 hover:bg-slate-50 hover:border-slate-400',
-  ghost: 'bg-transparent text-slate-700 hover:text-slate-950 hover:bg-slate-100 border border-transparent',
+    'bg-white text-[#09192D] border border-[#D4CFC6] hover:bg-[#FAF8F4] hover:border-[#B8B1A6]',
+  ghost: 'bg-transparent text-slate-700 hover:text-[#09192D] hover:bg-slate-100/80 border border-transparent',
 };
 
 const baseClasses =
-  'inline-flex items-center justify-center gap-2 rounded-lg px-5 py-2.5 min-h-[44px] sm:min-h-[40px] text-sm font-medium whitespace-nowrap shrink-0 transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 disabled:opacity-50 disabled:pointer-events-none';
+  'inline-flex items-center justify-center gap-2 rounded-lg px-5 py-2.5 min-h-[44px] sm:min-h-[42px] text-sm font-medium whitespace-nowrap shrink-0 transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3B42DF] disabled:opacity-50 disabled:pointer-events-none';
 
 export function Button({
   variant = 'primary',

@@ -7,28 +7,27 @@ export function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="border-t border-slate-200/80 bg-slate-50/70 text-slate-600">
+    <footer className="border-t border-[#E5E2DC] bg-white text-slate-600">
       <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-12">
           <div className="md:col-span-5">
             <Link
               to="/"
               aria-label={`${SITE_CONFIG.companyName} — Home`}
-              className="inline-flex items-center rounded-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-indigo-600"
+              className="inline-flex items-center rounded-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#3B42DF]"
             >
               <Logo variant="full" size="lg" />
             </Link>
-            <p className="mt-4 max-w-sm text-sm leading-relaxed text-slate-600">
-              {SITE_CONFIG.companyName} is a Philippine software company building booking and
-              reservation applications for businesses across industries.
+            <p className="mt-4 text-sm font-medium text-[#09192D]">{SITE_CONFIG.companyName}</p>
+            <p className="mt-1.5 max-w-sm text-sm leading-relaxed text-slate-600">
+              Philippine software company building booking and reservation apps for businesses.
             </p>
-            <p className="mt-4 text-xs text-slate-500">
+            <p className="mt-4 text-xs text-slate-600">
               {SITE_CONFIG.domain}
               <span aria-hidden="true"> · </span>
-              Contact:{' '}
               <a
                 href={`mailto:${SITE_CONFIG.corporateEmail}`}
-                className="font-medium text-slate-700 underline decoration-slate-300 underline-offset-4 hover:text-indigo-700"
+                className="font-medium text-[#09192D] underline decoration-[#C9C3B8] underline-offset-4 hover:text-[#3B42DF] hover:decoration-[#3B42DF]"
               >
                 {SITE_CONFIG.corporateEmail}
               </a>
@@ -37,13 +36,13 @@ export function Footer() {
 
           <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 md:col-span-7">
             <div>
-              <h2 className="text-xs font-semibold tracking-wide text-slate-900">Company</h2>
+              <h2 className="text-xs font-semibold tracking-wide text-[#09192D]">Company</h2>
               <ul className="mt-4 space-y-2.5">
                 {FOOTER_LINKS.company.map((item) => (
                   <li key={item.to}>
                     <Link
                       to={item.to}
-                      className="text-sm text-slate-600 transition-colors hover:text-slate-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
+                      className="text-sm text-slate-600 transition-colors hover:text-[#09192D] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3B42DF]"
                     >
                       {item.label}
                     </Link>
@@ -53,7 +52,7 @@ export function Footer() {
             </div>
 
             <div>
-              <h2 className="text-xs font-semibold tracking-wide text-slate-900">LockaCourt</h2>
+              <h2 className="text-xs font-semibold tracking-wide text-[#09192D]">LockaCourt</h2>
               <ul className="mt-4 space-y-2.5">
                 {FOOTER_LINKS.product.map((item) => (
                   <li key={item.to}>
@@ -61,7 +60,7 @@ export function Footer() {
                       href={item.to}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-sm text-slate-600 transition-colors hover:text-slate-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
+                      className="inline-flex items-center gap-1 text-sm text-slate-600 transition-colors hover:text-[#09192D] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3B42DF]"
                     >
                       <span>{item.label}</span>
                       <ArrowUpRight className="h-3.5 w-3.5 text-slate-400" aria-hidden="true" />
@@ -72,7 +71,7 @@ export function Footer() {
             </div>
 
             <div className="col-span-2 sm:col-span-1">
-              <h2 className="text-xs font-semibold tracking-wide text-slate-900">
+              <h2 className="text-xs font-semibold tracking-wide text-[#09192D]">
                 Policies &amp; Help
               </h2>
               <ul className="mt-4 space-y-2.5">
@@ -80,7 +79,7 @@ export function Footer() {
                   <li key={item.to}>
                     <Link
                       to={item.to}
-                      className="text-sm text-slate-600 transition-colors hover:text-slate-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
+                      className="text-sm text-slate-600 transition-colors hover:text-[#09192D] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3B42DF]"
                     >
                       {item.label}
                     </Link>
@@ -91,7 +90,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col gap-3 border-t border-slate-200/80 pt-8 text-xs text-slate-500 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-12 flex flex-col gap-3 border-t border-[#E5E2DC] pt-8 text-xs text-slate-500 sm:flex-row sm:items-center sm:justify-between">
           <p>
             &copy; {currentYear} {SITE_CONFIG.companyName}. All rights reserved.
           </p>

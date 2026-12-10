@@ -4,15 +4,22 @@ export interface NavItem {
   hashId?: string;
 }
 
-export interface FaqItem {
-  id: string;
-  question: string;
-  answer: string;
-  links?: Array<{
-    label: string;
-    href: string;
-    external?: boolean;
+export interface BookingAppTab {
+  id: 'lockacourt' | 'clinic-booking' | 'salon-booking' | 'car-rental-booking';
+  label: string;
+  status: 'Currently in Development' | 'Planned';
+  summary: string;
+  highlights?: Array<{
+    title: string;
+    detail: string;
   }>;
+  isLiveProduct: boolean;
+  externalUrl?: string;
+  externalLabel?: string;
+  secondaryExternalUrl?: string;
+  secondaryExternalLabel?: string;
+  imageSrc?: string;
+  imageAlt?: string;
 }
 
 export interface PageSeoMetadata {

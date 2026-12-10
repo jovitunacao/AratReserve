@@ -6,9 +6,9 @@ const SITE_URL = 'https://aratreserve.com';
 const ROUTES = [
   {
     path: '/',
-    title: 'AratReserve — Booking & Reservation Software for Businesses',
+    title: 'AratReserve — Booking Apps for Businesses',
     description:
-      'AratReserve Reservation Services builds booking software for businesses across industries. Explore LockaCourt, our sports facility booking app in development.',
+      'AratReserve Reservation Services builds booking software for reservations, appointments, and scheduled services. Explore LockaCourt, our sports facility app in development.',
     priority: '1.0',
     changefreq: 'weekly',
   },

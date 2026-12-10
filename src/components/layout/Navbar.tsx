@@ -72,35 +72,31 @@ export function Navbar() {
   return (
     <header
       ref={headerRef}
-      className="sticky top-0 z-40 border-b border-slate-200/80 bg-white/95 backdrop-blur-sm"
+      className="sticky top-0 z-40 border-b border-[#E5E2DC] bg-[#FAF8F4]/95 backdrop-blur-sm"
     >
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-8 px-4 sm:px-6 lg:px-8">
-        {/* Zone 1: Official Corporate Logo */}
         <Link
           to="/"
           onClick={() => setMenuOpen(false)}
           aria-label={`${SITE_CONFIG.companyName} — Home`}
-          className="inline-flex shrink-0 items-center rounded-md py-1 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-indigo-600"
+          className="inline-flex shrink-0 items-center rounded-md py-1 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#3B42DF]"
         >
           <Logo variant="full" size="md" priority />
         </Link>
 
-        {/* Zone 2: Concise single-line navigation links */}
-        <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-7">
+        <nav aria-label="Primary navigation" className="hidden items-center gap-8 md:flex">
           {HEADER_NAV_ITEMS.map((item) => {
-            const isActive =
-              (pathname === '/' && hash === `#${item.hashId}`) ||
-              (item.hashId === 'contact' && pathname === '/contact');
+            const isActive = pathname === '/' && hash === `#${item.hashId}`;
 
             return (
               <Link
                 key={item.to}
                 to={item.to}
                 onClick={(e) => handleSectionNav(e, item.hashId)}
-                className={`relative py-1 text-sm font-medium whitespace-nowrap shrink-0 transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-indigo-600 ${
+                className={`relative py-1 text-sm font-medium whitespace-nowrap shrink-0 transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#3B42DF] ${
                   isActive
-                    ? 'text-indigo-700 underline decoration-indigo-600 decoration-2 underline-offset-8'
-                    : 'text-slate-600 hover:text-slate-950 hover:underline hover:decoration-slate-300 hover:underline-offset-8'
+                    ? 'text-[#3B42DF] underline decoration-[#3B42DF] decoration-2 underline-offset-8'
+                    : 'text-slate-700 hover:text-[#09192D] hover:underline hover:decoration-[#C9C3B8] hover:underline-offset-8'
                 }`}
               >
                 {item.label}
@@ -109,22 +105,21 @@ export function Navbar() {
           })}
         </nav>
 
-        {/* Zone 3: Contact AratReserve CTA + mobile menu toggle */}
-        <div className="flex items-center shrink-0">
+        <div className="flex shrink-0 items-center">
           <div className="hidden md:block">
             <Link
               to="/#contact"
               onClick={(e) => handleSectionNav(e, 'contact')}
-              className="inline-flex min-h-[40px] items-center justify-center rounded-lg bg-indigo-700 px-4 py-2 text-xs font-medium text-white whitespace-nowrap shrink-0 transition-colors hover:bg-indigo-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 sm:text-sm"
+              className="inline-flex min-h-[40px] items-center justify-center rounded-lg bg-[#3B42DF] px-4 py-2 text-sm font-medium text-white whitespace-nowrap shrink-0 transition-colors hover:bg-[#2E34C4] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3B42DF]"
             >
-              Contact AratReserve
+              Contact
             </Link>
           </div>
 
           <button
             ref={menuButtonRef}
             type="button"
-            className="inline-flex h-11 w-11 items-center justify-center rounded-lg text-slate-700 hover:bg-slate-100 hover:text-slate-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 md:hidden"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-lg text-[#09192D] hover:bg-[#EFECE6] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3B42DF] md:hidden"
             aria-expanded={menuOpen}
             aria-controls="mobile-navigation-drawer"
             aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
@@ -139,12 +134,11 @@ export function Navbar() {
         </div>
       </div>
 
-      {/* Accessible mobile navigation panel */}
       {menuOpen && (
         <nav
           id="mobile-navigation-drawer"
           aria-label="Mobile navigation"
-          className="border-t border-slate-200/80 bg-white px-4 pb-5 pt-3 md:hidden"
+          className="border-t border-[#E5E2DC] bg-[#FAF8F4] px-4 pb-5 pt-3 md:hidden"
         >
           <div className="flex flex-col space-y-1">
             {HEADER_NAV_ITEMS.map((item, idx) => (
@@ -153,19 +147,19 @@ export function Navbar() {
                 ref={idx === 0 ? firstMobileLinkRef : undefined}
                 to={item.to}
                 onClick={(e) => handleSectionNav(e, item.hashId)}
-                className="flex min-h-[44px] items-center rounded-lg px-3 text-base font-medium text-slate-700 transition-colors hover:bg-slate-50 hover:text-slate-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
+                className="flex min-h-[44px] items-center rounded-lg px-3 text-base font-medium text-[#09192D] transition-colors hover:bg-[#EFECE6] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3B42DF]"
               >
                 {item.label}
               </Link>
             ))}
           </div>
-          <div className="mt-4 border-t border-slate-200/80 pt-4">
+          <div className="mt-4 border-t border-[#E5E2DC] pt-4">
             <Link
               to="/#contact"
               onClick={(e) => handleSectionNav(e, 'contact')}
-              className="inline-flex min-h-[44px] w-full items-center justify-center rounded-lg bg-indigo-700 px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-indigo-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
+              className="inline-flex min-h-[44px] w-full items-center justify-center rounded-lg bg-[#3B42DF] px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#2E34C4] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3B42DF]"
             >
-              Contact AratReserve
+              Contact
             </Link>
           </div>
         </nav>

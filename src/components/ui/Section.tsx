@@ -4,14 +4,15 @@ interface SectionProps {
   id?: string;
   children: ReactNode;
   className?: string;
-  surface?: 'white' | 'muted' | 'dark';
+  surface?: 'warm' | 'white' | 'muted' | 'dark';
   bordered?: boolean;
 }
 
 const surfaceStyles = {
-  white: 'bg-white text-slate-900',
-  muted: 'bg-slate-50/80 text-slate-900',
-  dark: 'bg-slate-900 text-white',
+  warm: 'bg-[#FAF8F4] text-[#09192D]',
+  white: 'bg-white text-[#09192D]',
+  muted: 'bg-[#FAF8F4] text-[#09192D]',
+  dark: 'bg-[#09192D] text-white',
 };
 
 export function Section({
@@ -25,7 +26,7 @@ export function Section({
     <section
       id={id}
       className={`${surfaceStyles[surface]} ${
-        bordered ? 'border-t border-slate-200/80' : ''
+        bordered ? 'border-t border-[#E5E2DC]' : ''
       } ${className}`}
     >
       <div className="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8">{children}</div>

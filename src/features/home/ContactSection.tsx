@@ -1,107 +1,93 @@
 import {ArrowUpRight, Mail} from 'lucide-react';
 import {Link} from 'react-router-dom';
-import {Card} from '@/src/components/ui/Card';
 import {CopyEmailButton} from '@/src/components/ui/CopyEmailButton';
 import {Section} from '@/src/components/ui/Section';
 import {LOCKACOURT_URLS, SITE_CONFIG} from '@/src/data/site';
 
 export function ContactSection() {
   return (
-    <Section id="contact" surface="muted" bordered className="scroll-mt-16 py-16 sm:py-24">
-      <div className="max-w-2xl">
-        <p className="text-xs font-medium text-indigo-700 sm:text-sm">Contact</p>
-        <h2 className="mt-3 text-2xl font-semibold tracking-tight text-slate-950 sm:text-3xl [text-wrap:balance]">
-          General inquiries &amp; booking support.
-        </h2>
-        <p className="mt-3 text-base leading-relaxed text-slate-600">
-          Reach {SITE_CONFIG.companyName} for business and facility inquiries, or use our
-          LockaCourt support channels for help with a court reservation.
-        </p>
-      </div>
+    <Section id="contact" surface="warm" bordered className="scroll-mt-16 py-16 sm:py-20">
+      <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-14">
+        <div className="lg:col-span-6">
+          <p className="text-xs font-medium tracking-wide text-[#3B42DF] sm:text-sm">
+            Contact &amp; Inquiries
+          </p>
+          <h2 className="mt-3 text-2xl font-semibold tracking-tight text-[#09192D] sm:text-3xl [text-wrap:balance]">
+            Talk with {SITE_CONFIG.companyName}.
+          </h2>
+          <p className="mt-4 text-base leading-relaxed text-slate-700">
+            For general inquiries, upcoming booking apps, or bringing a sports venue onto
+            LockaCourt, reach our team directly by email.
+          </p>
 
-      <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2">
-        <Card className="flex flex-col justify-between p-6 sm:p-8">
-          <div>
-            <p className="text-xs font-medium text-indigo-700">General Business Inquiries</p>
-            <h3 className="mt-2 text-lg font-semibold text-slate-950">
-              {SITE_CONFIG.companyName} &amp; Facility Onboarding
-            </h3>
-            <p className="mt-2.5 text-sm leading-relaxed text-slate-600">
-              For business inquiries about {SITE_CONFIG.companyName} or onboarding a sports
-              facility onto LockaCourt, email our corporate team directly or review operator details
-              on LockaCourt.
-            </p>
-          </div>
-
-          <div className="mt-6 flex flex-wrap items-center gap-3 border-t border-slate-200/80 pt-5">
+          <div className="mt-7 flex flex-wrap items-center gap-3">
             <a
               href={`mailto:${SITE_CONFIG.corporateEmail}?subject=${encodeURIComponent(
                 'AratReserve Business / Facility Inquiry',
               )}`}
-              className="inline-flex min-h-[44px] sm:min-h-[40px] items-center justify-center gap-2 rounded-lg bg-indigo-700 px-5 py-2.5 text-sm font-medium text-white whitespace-nowrap shrink-0 transition-colors hover:bg-indigo-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
+              className="inline-flex min-h-[44px] sm:min-h-[42px] items-center justify-center gap-2 rounded-lg bg-[#3B42DF] px-5 py-2.5 text-sm font-medium text-white whitespace-nowrap shrink-0 transition-colors hover:bg-[#2E34C4] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3B42DF]"
             >
               <Mail className="h-4 w-4" aria-hidden="true" />
-              <span>Email {SITE_CONFIG.corporateEmail}</span>
+              <span>{SITE_CONFIG.corporateEmail}</span>
             </a>
             <CopyEmailButton email={SITE_CONFIG.corporateEmail} />
           </div>
+        </div>
 
-          <div className="mt-4">
-            <a
-              href={LOCKACOURT_URLS.partners}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 text-sm font-medium text-indigo-700 hover:text-indigo-900 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-indigo-600"
-            >
-              <span>LockaCourt for Business</span>
-              <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-            </a>
-          </div>
-        </Card>
+        <div className="border-t border-[#E5E2DC] pt-8 lg:col-span-6 lg:border-l lg:border-t-0 lg:pl-12 lg:pt-0">
+          <h3 className="text-sm font-semibold uppercase tracking-wider text-slate-500">
+            Support &amp; Policies
+          </h3>
 
-        <Card className="flex flex-col justify-between p-6 sm:p-8">
-          <div>
-            <p className="text-xs font-medium text-indigo-700">LockaCourt Booking Support</p>
-            <h3 className="mt-2 text-lg font-semibold text-slate-950">
-              Reservation lookup &amp; player help
-            </h3>
-            <p className="mt-2.5 text-sm leading-relaxed text-slate-600">
-              Players can check booking status, recover reference codes, and open their digital QR
-              pass on LockaCourt, or email LockaCourt product support with their booking reference
-              number.
-            </p>
-          </div>
-
-          <div className="mt-6 flex flex-wrap items-center gap-3 border-t border-slate-200/80 pt-5">
-            <a
-              href={LOCKACOURT_URLS.findBooking}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex min-h-[44px] sm:min-h-[40px] items-center justify-center gap-2 rounded-lg border border-slate-300 bg-white px-5 py-2.5 text-sm font-medium text-slate-900 whitespace-nowrap shrink-0 transition-colors hover:bg-slate-50 hover:border-slate-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
-            >
-              <span>Find My Booking</span>
-              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-            </a>
-            <a
-              href={`mailto:${SITE_CONFIG.lockacourtSupportEmail}?subject=${encodeURIComponent(
-                'LockaCourt Booking Support',
-              )}`}
-              className="inline-flex min-h-[44px] sm:min-h-[40px] items-center justify-center gap-2 rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm font-medium text-slate-800 whitespace-nowrap shrink-0 transition-colors hover:bg-slate-50 hover:border-slate-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
-            >
-              <Mail className="h-4 w-4 text-slate-500" aria-hidden="true" />
-              <span>{SITE_CONFIG.lockacourtSupportEmail}</span>
-            </a>
-          </div>
-
-          <div className="mt-4">
-            <Link
-              to="/booking-help"
-              className="inline-flex items-center gap-1 text-sm font-medium text-indigo-700 hover:text-indigo-900 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-indigo-600"
-            >
-              <span>Booking, Cancellation &amp; Refund Help</span>
-            </Link>
-          </div>
-        </Card>
+          <ul className="mt-5 divide-y divide-[#E5E2DC] border-y border-[#E5E2DC] text-sm">
+            <li className="flex flex-wrap items-center justify-between gap-2 py-3.5">
+              <span className="font-medium text-[#09192D]">LockaCourt product support</span>
+              <a
+                href={`mailto:${SITE_CONFIG.lockacourtSupportEmail}?subject=${encodeURIComponent(
+                  'LockaCourt Booking Support',
+                )}`}
+                className="font-medium text-[#3B42DF] hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#3B42DF]"
+              >
+                {SITE_CONFIG.lockacourtSupportEmail}
+              </a>
+            </li>
+            <li className="flex flex-wrap items-center justify-between gap-2 py-3.5">
+              <span className="font-medium text-[#09192D]">Lookup an active booking</span>
+              <a
+                href={LOCKACOURT_URLS.findBooking}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 font-medium text-[#09192D] hover:text-[#3B42DF] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#3B42DF]"
+              >
+                <span>Find My Booking</span>
+                <ArrowUpRight className="h-3.5 w-3.5 text-slate-500" aria-hidden="true" />
+              </a>
+            </li>
+            <li className="flex flex-wrap items-center justify-between gap-2 py-3.5">
+              <span className="font-medium text-[#09192D]">Policies &amp; booking help</span>
+              <div className="flex flex-wrap items-center gap-4">
+                <Link
+                  to="/booking-help"
+                  className="font-medium text-[#09192D] underline decoration-[#C9C3B8] underline-offset-4 hover:text-[#3B42DF] hover:decoration-[#3B42DF]"
+                >
+                  Booking Help
+                </Link>
+                <Link
+                  to="/privacy"
+                  className="font-medium text-[#09192D] underline decoration-[#C9C3B8] underline-offset-4 hover:text-[#3B42DF] hover:decoration-[#3B42DF]"
+                >
+                  Privacy
+                </Link>
+                <Link
+                  to="/terms"
+                  className="font-medium text-[#09192D] underline decoration-[#C9C3B8] underline-offset-4 hover:text-[#3B42DF] hover:decoration-[#3B42DF]"
+                >
+                  Terms
+                </Link>
+              </div>
+            </li>
+          </ul>
+        </div>
       </div>
     </Section>
   );
