@@ -1,6 +1,6 @@
 import {ArrowRight, ArrowUpRight} from 'lucide-react';
 import {Link} from 'react-router-dom';
-import {ExternalLinkButton} from '@/src/components/ui/Button';
+import {ExternalLinkButton, LinkButton} from '@/src/components/ui/Button';
 import {Section} from '@/src/components/ui/Section';
 import {LOCKACOURT_PRODUCT, LOCKACOURT_URLS} from '@/src/data/site';
 
@@ -27,7 +27,7 @@ export function FeaturedLockacourtSection() {
 
         <div className="lg:col-span-6">
           <p className="text-xs font-medium tracking-wide text-[#3B42DF] sm:text-sm">
-            Featured Product · {LOCKACOURT_PRODUCT.status}
+            Ready-to-Use SaaS Platform · {LOCKACOURT_PRODUCT.status}
           </p>
           <h2 className="mt-3 text-2xl font-semibold tracking-tight text-[#09192D] sm:text-3xl [text-wrap:balance]">
             {LOCKACOURT_PRODUCT.title}
@@ -50,6 +50,29 @@ export function FeaturedLockacourtSection() {
               <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
             </Link>
           </div>
+        </div>
+      </div>
+
+      {/* Concise Custom Booking Solutions CTA strip */}
+      <div className="mt-12 flex flex-col justify-between gap-6 border-t border-[#E5E2DC] pt-10 md:flex-row md:items-center">
+        <div className="max-w-2xl">
+          <p className="text-xs font-medium tracking-wide text-[#3B42DF] sm:text-sm">
+            Customized Booking Development · Nationwide Across the Philippines
+          </p>
+          <h3 className="mt-2 text-lg font-semibold text-[#09192D] sm:text-xl">
+            Need a booking system tailored to your business?
+          </h3>
+          <p className="mt-2 text-sm leading-relaxed text-slate-600 sm:text-base">
+            Alongside our SaaS platforms, we build private, scalable reservation systems for
+            clinics, salons, venues, and corporate clients nationwide.
+          </p>
+        </div>
+
+        <div className="shrink-0">
+          <LinkButton to="/custom-solutions" variant="secondary">
+            <span>Explore Custom Solutions</span>
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </LinkButton>
         </div>
       </div>
     </Section>

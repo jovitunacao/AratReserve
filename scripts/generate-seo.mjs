@@ -24,9 +24,17 @@ const ROUTES = [
     path: '/products',
     title: 'Products & Client Work — AratReserve Reservation Services',
     description:
-      'Explore LockaCourt for sports facilities, selected private booking applications for clinics and salons, and upcoming booking software on our roadmap.',
+      'Explore LockaCourt for sports facilities, selected private booking applications for clinics and salons, custom booking solutions, and our product roadmap.',
     priority: '0.9',
     changefreq: 'weekly',
+  },
+  {
+    path: '/custom-solutions',
+    title: 'Custom Solutions — AratReserve Reservation Services',
+    description:
+      'Request a customized booking and reservation management system built around your business workflow—scalable, affordable software serving clients across the Philippines.',
+    priority: '0.9',
+    changefreq: 'monthly',
   },
   {
     path: '/contact',

@@ -13,21 +13,28 @@ export function HeroSection() {
           </h1>
 
           <p className="mt-5 max-w-xl text-base leading-relaxed text-slate-700 sm:text-lg">
-            AratReserve builds booking apps that help businesses accept reservations online, manage
-            their schedules, and keep software costs low.
+            AratReserve builds ready-to-use SaaS booking platforms like LockaCourt and customized
+            booking systems for private and corporate clients across the Philippines—helping
+            businesses grow while keeping software costs low.
           </p>
 
-          <div className="mt-8 flex flex-wrap items-center gap-5">
+          <div className="mt-8 flex flex-wrap items-center gap-3.5">
             <LinkButton to="/products" variant="primary">
               <span>Explore our products</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </LinkButton>
 
+            <LinkButton to="/custom-solutions" variant="secondary">
+              <span>Request a Custom Solution</span>
+            </LinkButton>
+          </div>
+
+          <div className="mt-5">
             <Link
               to="/about"
-              className="inline-flex min-h-[40px] items-center text-sm font-medium text-[#09192D] underline decoration-[#C9C3B8] underline-offset-4 transition-colors hover:text-[#3B42DF] hover:decoration-[#3B42DF] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#3B42DF]"
+              className="inline-flex min-h-[36px] items-center text-sm font-medium text-[#09192D] underline decoration-[#C9C3B8] underline-offset-4 transition-colors hover:text-[#3B42DF] hover:decoration-[#3B42DF] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#3B42DF]"
             >
-              About AratReserve
+              About AratReserve Reservation Services
             </Link>
           </div>
         </div>

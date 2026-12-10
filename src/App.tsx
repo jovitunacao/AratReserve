@@ -5,6 +5,7 @@ import {HomePage} from '@/src/features/home/HomePage';
 import {AboutPage} from '@/src/features/pages/AboutPage';
 import {BookingHelpPage} from '@/src/features/pages/BookingHelpPage';
 import {ContactPage} from '@/src/features/pages/ContactPage';
+import {CustomSolutionsPage} from '@/src/features/pages/CustomSolutionsPage';
 import {PrivacyPage} from '@/src/features/pages/PrivacyPage';
 import {ProductsPage} from '@/src/features/pages/ProductsPage';
 import {TermsPage} from '@/src/features/pages/TermsPage';
@@ -50,6 +51,7 @@ export default function App() {
           <Route path="/" element={<HomePage />} />
           <Route path="/about" element={<AboutPage />} />
           <Route path="/products" element={<ProductsPage />} />
+          <Route path="/custom-solutions" element={<CustomSolutionsPage />} />
           <Route path="/contact" element={<ContactPage />} />
           <Route path="/privacy" element={<PrivacyPage />} />
           <Route path="/terms" element={<TermsPage />} />

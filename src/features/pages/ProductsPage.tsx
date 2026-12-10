@@ -1,10 +1,11 @@
 import {ArrowRight, ArrowUpRight} from 'lucide-react';
 import {Link} from 'react-router-dom';
 import {PageMeta} from '@/src/components/seo/PageMeta';
-import {ExternalLinkButton} from '@/src/components/ui/Button';
+import {ExternalLinkButton, LinkButton} from '@/src/components/ui/Button';
 import {Section} from '@/src/components/ui/Section';
 import {
   CLIENT_WORK,
+  CUSTOM_SOLUTIONS_INDUSTRIES,
   LOCKACOURT_PRODUCT,
   LOCKACOURT_URLS,
   PRODUCT_ROADMAP,
@@ -26,10 +27,16 @@ export function ProductsPage() {
             Products &amp; Client Work
           </h1>
           <p className="mt-4 text-base leading-relaxed text-slate-700 sm:text-lg">
-            Affordable booking applications built for Philippine businesses—covering LockaCourt for
-            sports facilities, private systems developed for clinic and salon clients, and upcoming
-            software on our roadmap.
+            AratReserve serves Philippine businesses nationwide through two primary offerings:
+            ready-to-use SaaS booking platforms like LockaCourt, and customized reservation system
+            development for private and corporate clients.
           </p>
+          <div className="mt-7 flex flex-wrap items-center gap-3.5">
+            <LinkButton to="/custom-solutions" variant="primary">
+              <span>Request a Custom Solution</span>
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </LinkButton>
+          </div>
         </div>
       </Section>
 
@@ -94,7 +101,7 @@ export function ProductsPage() {
         </div>
       </Section>
 
-      {/* 2. Selected Client Work */}
+      {/* 2. Selected Client Work & Custom Booking Solutions */}
       <Section surface="warm" bordered className="py-14 sm:py-20">
         <div className="max-w-2xl">
           <h2 className="text-2xl font-semibold tracking-tight text-[#09192D] sm:text-3xl">
@@ -118,14 +125,58 @@ export function ProductsPage() {
           ))}
         </div>
 
-        <div className="mt-7">
-          <Link
-            to="/contact"
-            className="inline-flex min-h-[40px] items-center gap-1.5 text-sm font-medium text-[#3B42DF] underline decoration-[#3B42DF]/35 underline-offset-4 transition-colors hover:text-[#2E34C4] hover:decoration-[#2E34C4] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#3B42DF]"
-          >
-            <span>Discuss your booking needs</span>
-            <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-          </Link>
+        <div className="mt-12 grid grid-cols-1 gap-10 border-t border-[#E5E2DC] pt-12 lg:grid-cols-12 lg:gap-12">
+          <div className="lg:col-span-7">
+            <h3 className="text-xl font-semibold tracking-tight text-[#09192D] sm:text-2xl">
+              Booking Solutions Built Around Your Business
+            </h3>
+            <p className="mt-4 text-sm leading-relaxed text-slate-700 sm:text-base">
+              At {SITE_CONFIG.companyName}, we understand that every business has unique operational
+              requirements. While we offer ready-to-use booking platforms, we also cater to clients
+              who require customized reservation and appointment management systems tailored to their
+              specific needs.
+            </p>
+            <p className="mt-3.5 text-sm leading-relaxed text-slate-700 sm:text-base">
+              From personalized booking workflows and branded customer interfaces to payment
+              integrations, automated notifications, reporting, and administrative dashboards, we
+              develop solutions that align with how your business operates.
+            </p>
+            <p className="mt-3.5 text-sm leading-relaxed text-slate-700 sm:text-base">
+              Our goal is to make digital transformation accessible and affordable, helping
+              businesses streamline their operations, improve customer experiences, and grow without
+              the burden of excessive software costs.
+            </p>
+
+            <p className="mt-6 text-sm font-semibold text-[#09192D] sm:text-base">
+              Have a unique booking requirement? Let&apos;s build a solution that works for your
+              business.
+            </p>
+            <div className="mt-4 flex flex-wrap items-center gap-4">
+              <LinkButton to="/custom-solutions" variant="primary">
+                <span>Request a Custom Solution</span>
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </LinkButton>
+              <Link
+                to="/contact"
+                className="inline-flex min-h-[40px] items-center gap-1.5 text-sm font-medium text-[#09192D] underline decoration-[#C9C3B8] underline-offset-4 transition-colors hover:text-[#3B42DF] hover:decoration-[#3B42DF] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#3B42DF]"
+              >
+                <span>Discuss your booking needs</span>
+              </Link>
+            </div>
+          </div>
+
+          <div className="lg:col-span-5">
+            <h4 className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+              Industries We Cater To
+            </h4>
+            <ul className="mt-4 divide-y divide-[#E5E2DC] border-y border-[#E5E2DC]">
+              {CUSTOM_SOLUTIONS_INDUSTRIES.map((industry) => (
+                <li key={industry} className="py-3 text-sm font-medium text-[#09192D]">
+                  {industry}
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </Section>
 

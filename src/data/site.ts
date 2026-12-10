@@ -22,6 +22,7 @@ export const LOCKACOURT_URLS = {
 export const HEADER_NAV_ITEMS: NavItem[] = [
   {label: 'About', to: '/about'},
   {label: 'Products', to: '/products'},
+  {label: 'Custom Solutions', to: '/custom-solutions'},
 ];
 
 export const FOOTER_LINKS = {
@@ -29,6 +30,7 @@ export const FOOTER_LINKS = {
     {label: 'Home', to: '/', external: false},
     {label: 'About', to: '/about', external: false},
     {label: 'Products', to: '/products', external: false},
+    {label: 'Custom Solutions', to: '/custom-solutions', external: false},
     {label: 'Contact', to: '/contact', external: false},
   ],
   product: [
@@ -78,6 +80,27 @@ export const CLIENT_WORK: ClientWorkItem[] = [
   },
 ];
 
+export const CUSTOM_SOLUTIONS_INDUSTRIES: string[] = [
+  'Sports and recreational facilities',
+  'Medical and dental clinics',
+  'Beauty salons and wellness centers',
+  'Hotels and resorts',
+  'Event venues and function halls',
+  'Equipment rental businesses',
+  'Other appointment and reservation-based businesses',
+];
+
+export const CUSTOM_SOLUTION_FEATURES: string[] = [
+  'Personalized booking workflows',
+  'Branded customer interface',
+  'Payment integration',
+  'Automated notifications',
+  'Reporting and analytics',
+  'Administrative dashboard',
+  'Staff and schedule management',
+  'Other custom workflow',
+];
+
 export const PRODUCT_ROADMAP: RoadmapItem[] = [
   {
     title: 'Car Rental Booking',
@@ -92,7 +115,7 @@ export const ROUTE_SEO: Record<string, PageSeoMetadata> = {
     path: '/',
     title: 'AratReserve — Affordable Booking Software for Philippine Businesses',
     description:
-      'AratReserve builds affordable booking apps that help Philippine businesses accept reservations online, manage schedules, and keep software costs low.',
+      'AratReserve builds ready-to-use SaaS booking platforms like LockaCourt and customized booking systems for Philippine businesses nationwide.',
   },
   about: {
     path: '/about',
@@ -104,7 +127,13 @@ export const ROUTE_SEO: Record<string, PageSeoMetadata> = {
     path: '/products',
     title: 'Products & Client Work — AratReserve Reservation Services',
     description:
-      'Explore LockaCourt for sports facilities, selected private booking applications for clinics and salons, and upcoming booking software on our roadmap.',
+      'Explore LockaCourt for sports facilities, selected private booking applications for clinics and salons, custom booking solutions, and our product roadmap.',
+  },
+  customSolutions: {
+    path: '/custom-solutions',
+    title: 'Custom Solutions — AratReserve Reservation Services',
+    description:
+      'Request a customized booking and reservation management system built around your business workflow—scalable, affordable software serving clients across the Philippines.',
   },
   contact: {
     path: '/contact',
