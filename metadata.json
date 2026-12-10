@@ -1,6 +1,6 @@
 {
   "name": "AratReserve Reservation Services",
-  "description": "Official corporate website of AratReserve Reservation Services, a Philippine-based SaaS technology company building focused reservation platforms.",
+  "description": "AratReserve Reservation Services is a Philippine software company building booking and reservation apps for businesses across industries, starting with LockaCourt.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

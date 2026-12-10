@@ -1,98 +1,113 @@
-import {ArrowRight, ArrowUpRight} from 'lucide-react';
-import {ExternalLinkButton, LinkButton} from '@/src/components/ui/Button';
+import {ArrowUpRight} from 'lucide-react';
+import {Link} from 'react-router-dom';
+import {ExternalLinkButton} from '@/src/components/ui/Button';
 import {Card} from '@/src/components/ui/Card';
 import {Section} from '@/src/components/ui/Section';
-import type {ProductSummary} from '@/src/types/content';
+import {LOCKACOURT_URLS} from '@/src/data/site';
 
-interface FeaturedProductSectionProps {
-  product: ProductSummary;
-}
+const LOCKACOURT_FEATURES = [
+  {
+    title: 'Court availability & online booking',
+    detail:
+      'Helps players browse participating venues, check open court schedules, and reserve available court time online.',
+  },
+  {
+    title: 'Facility reservation management',
+    detail:
+      'Designed to help independent court operators organize court schedules, manage reservations, and verify check-ins.',
+  },
+  {
+    title: 'Booking lookup & digital pass',
+    detail:
+      'Provides players with a booking reference number and QR pass accessible on LockaCourt’s Find My Booking page.',
+  },
+];
 
-export function FeaturedProductSection({product}: FeaturedProductSectionProps) {
+export function FeaturedProductSection() {
   return (
-    <Section surface="white" bordered className="py-16 sm:py-24">
-      <div className="mb-10 max-w-2xl">
-        <p className="text-xs font-medium text-indigo-700 sm:text-sm">Featured Product</p>
+    <Section id="products" surface="white" bordered className="scroll-mt-16 py-16 sm:py-24">
+      <div className="max-w-2xl">
+        <p className="text-xs font-medium text-indigo-700 sm:text-sm">
+          Featured Product · Currently in Development
+        </p>
         <h2 className="mt-3 text-2xl font-semibold tracking-tight text-slate-950 sm:text-3xl [text-wrap:balance]">
-          Introducing {product.name}
+          LockaCourt by AratReserve
         </h2>
+        <p className="mt-4 text-base leading-relaxed text-slate-600">
+          LockaCourt is the sports facility booking app we are currently developing. It is designed
+          to help independent facility operators manage court availability and reservations, and
+          help players find and book court time online.
+        </p>
       </div>
 
-      <Card className="overflow-hidden p-6 sm:p-10">
+      <Card className="mt-10 overflow-hidden p-6 sm:p-10">
         <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-7">
             <div className="flex flex-wrap items-center gap-2 text-xs font-medium text-slate-500">
-              <span>{product.category}</span>
+              <span>Sports Facilities</span>
               <span aria-hidden="true">·</span>
-              <span className="text-indigo-700">{product.statusLabel}</span>
+              <span className="text-indigo-700">Currently in Development</span>
+              <span aria-hidden="true">·</span>
+              <span>lockacourt.com</span>
             </div>
 
-            <h3 className="mt-3 text-2xl font-semibold tracking-tight text-slate-950 sm:text-3xl">
-              {product.name}
-            </h3>
-
-            <p className="mt-4 text-base leading-relaxed text-slate-600">
-              {product.description}
-            </p>
-
-            <ul className="mt-6 space-y-3 border-t border-slate-200/80 pt-6 text-sm text-slate-700">
-              {product.highlights.map((highlight) => (
-                <li key={highlight} className="flex items-start gap-3">
-                  <span
-                    className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-indigo-600"
-                    aria-hidden="true"
-                  />
-                  <span>{highlight}</span>
+            <ul className="mt-6 space-y-5 border-t border-slate-200/80 pt-6">
+              {LOCKACOURT_FEATURES.map((feature) => (
+                <li key={feature.title}>
+                  <h3 className="text-sm font-semibold text-slate-900">{feature.title}</h3>
+                  <p className="mt-1 text-sm leading-relaxed text-slate-600">{feature.detail}</p>
                 </li>
               ))}
             </ul>
 
-            <div className="mt-8 flex flex-wrap items-center gap-3.5">
-              <LinkButton to={`/products/${product.slug}`} variant="primary">
-                <span>View Product Overview</span>
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </LinkButton>
+            <div className="mt-8 flex flex-wrap items-center gap-3.5 border-t border-slate-200/80 pt-6">
+              <ExternalLinkButton href={LOCKACOURT_URLS.home} variant="primary">
+                <span>Visit LockaCourt</span>
+                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              </ExternalLinkButton>
 
-              {product.externalUrl ? (
-                <ExternalLinkButton href={product.externalUrl} variant="secondary">
-                  <span>{product.externalCtaLabel}</span>
-                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                </ExternalLinkButton>
-              ) : (
-                <LinkButton to="/contact" variant="secondary">
-                  <span>Request Updates</span>
-                </LinkButton>
-              )}
+              <ExternalLinkButton href={LOCKACOURT_URLS.findBooking} variant="secondary">
+                <span>Find a Booking</span>
+                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              </ExternalLinkButton>
+
+              <Link
+                to="/#contact"
+                className="inline-flex min-h-[40px] items-center px-2 text-sm font-medium text-indigo-700 hover:text-indigo-900 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-indigo-600"
+              >
+                Operator Inquiries
+              </Link>
             </div>
-
-            {!product.externalUrl && (
-              <p className="mt-4 text-xs text-slate-500">
-                External product URL is configurable and will be linked here once confirmed.
-              </p>
-            )}
           </div>
 
           <div className="lg:col-span-5">
-            <div
-              className="aspect-[4/3] w-full overflow-hidden rounded-lg border border-slate-200/80 bg-slate-50 p-6"
-              aria-label="CourtBook architectural court schematic"
-            >
+            <div className="aspect-[4/3] w-full overflow-hidden rounded-lg border border-slate-200/80 bg-slate-50 p-5 sm:p-6">
               <svg
                 viewBox="0 0 360 270"
                 className="h-full w-full"
                 fill="none"
                 xmlns="http://www.w3.org/2000/svg"
                 role="img"
-                aria-label="Minimalist court facility layout graphic"
+                aria-label="Architectural sports court illustration representing LockaCourt facility booking"
               >
-                <rect x="16" y="16" width="328" height="238" rx="8" fill="#FFFFFF" stroke="#E2E8F0" />
-                <rect x="44" y="42" width="272" height="186" rx="2" stroke="#3730A3" strokeWidth="1.5" />
-                <line x1="180" y1="42" x2="180" y2="228" stroke="#CBD5E1" strokeWidth="1.5" />
-                <circle cx="180" cy="135" r="32" stroke="#3730A3" strokeWidth="1.5" strokeOpacity="0.45" />
-                <rect x="44" y="88" width="48" height="94" stroke="#94A3B8" strokeWidth="1.2" />
-                <rect x="268" y="88" width="48" height="94" stroke="#94A3B8" strokeWidth="1.2" />
-                <line x1="92" y1="42" x2="92" y2="228" stroke="#E2E8F0" strokeDasharray="4 4" />
-                <line x1="268" y1="42" x2="268" y2="228" stroke="#E2E8F0" strokeDasharray="4 4" />
+                <rect x="10" y="10" width="340" height="250" rx="8" fill="#FFFFFF" stroke="#E2E8F0" />
+                <rect x="34" y="34" width="292" height="170" rx="2" fill="#F8FAFC" stroke="#09192D" strokeWidth="1.6" />
+                <line x1="180" y1="34" x2="180" y2="204" stroke="#94A3B8" strokeWidth="1.4" />
+                <circle cx="180" cy="119" r="30" stroke="#3B42DF" strokeWidth="1.6" />
+                <rect x="34" y="76" width="44" height="86" stroke="#64748B" strokeWidth="1.2" />
+                <rect x="282" y="76" width="44" height="86" stroke="#64748B" strokeWidth="1.2" />
+                <line x1="88" y1="34" x2="88" y2="204" stroke="#CBD5E1" strokeDasharray="4 4" />
+                <line x1="272" y1="34" x2="272" y2="204" stroke="#CBD5E1" strokeDasharray="4 4" />
+                <text
+                  x="34"
+                  y="232"
+                  fill="#09192D"
+                  fontFamily="Plus Jakarta Sans, sans-serif"
+                  fontSize="11"
+                  fontWeight="600"
+                >
+                  LockaCourt · Sports Court Availability &amp; Reservations
+                </text>
               </svg>
             </div>
           </div>

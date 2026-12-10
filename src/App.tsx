@@ -2,14 +2,27 @@ import {useEffect, useRef} from 'react';
 import {BrowserRouter, Route, Routes, useLocation} from 'react-router-dom';
 import {PageShell} from '@/src/components/layout/PageShell';
 import {HomePage} from '@/src/features/home/HomePage';
+import {BookingHelpPage} from '@/src/features/pages/BookingHelpPage';
+import {ContactPage} from '@/src/features/pages/ContactPage';
+import {PrivacyPage} from '@/src/features/pages/PrivacyPage';
+import {TermsPage} from '@/src/features/pages/TermsPage';
 import {NotFoundPage} from '@/src/features/placeholders/NotFoundPage';
-import {RoutePlaceholderPage} from '@/src/features/placeholders/RoutePlaceholderPage';
 
 function RouteFocusAndScroll() {
-  const {pathname} = useLocation();
+  const {pathname, hash} = useLocation();
   const isInitialMount = useRef(true);
 
   useEffect(() => {
+    if (hash) {
+      const targetId = hash.slice(1);
+      const targetEl = document.getElementById(targetId);
+      if (targetEl) {
+        targetEl.scrollIntoView({behavior: isInitialMount.current ? 'auto' : 'smooth', block: 'start'});
+        isInitialMount.current = false;
+        return;
+      }
+    }
+
     window.scrollTo(0, 0);
 
     if (isInitialMount.current) {
@@ -21,7 +34,7 @@ function RouteFocusAndScroll() {
     if (mainElement) {
       mainElement.focus({preventScroll: true});
     }
-  }, [pathname]);
+  }, [pathname, hash]);
 
   return null;
 }
@@ -33,28 +46,12 @@ export default function App() {
       <PageShell>
         <Routes>
           <Route path="/" element={<HomePage />} />
-          <Route path="/about" element={<RoutePlaceholderPage variant="about" />} />
-          <Route path="/solutions" element={<RoutePlaceholderPage variant="solutions" />} />
-          <Route path="/products" element={<RoutePlaceholderPage variant="products" />} />
-          <Route
-            path="/products/:slug"
-            element={<RoutePlaceholderPage variant="product-detail" />}
-          />
-          <Route path="/contact" element={<RoutePlaceholderPage variant="contact" />} />
-          <Route
-            path="/legal/privacy"
-            element={<RoutePlaceholderPage variant="legal-privacy" />}
-          />
-          <Route
-            path="/legal/terms"
-            element={<RoutePlaceholderPage variant="legal-terms" />}
-          />
-          <Route
-            path="/legal/cookies"
-            element={<RoutePlaceholderPage variant="legal-cookies" />}
-          />
-          <Route path="/admin" element={<RoutePlaceholderPage variant="admin" />} />
-          <Route path="/admin/*" element={<RoutePlaceholderPage variant="admin" />} />
+          <Route path="/contact" element={<ContactPage />} />
+          <Route path="/privacy" element={<PrivacyPage />} />
+          <Route path="/terms" element={<TermsPage />} />
+          <Route path="/booking-help" element={<BookingHelpPage />} />
+          <Route path="/legal/privacy" element={<PrivacyPage />} />
+          <Route path="/legal/terms" element={<TermsPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </PageShell>

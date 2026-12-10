@@ -3,21 +3,36 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>AratReserve Reservation Services — Smarter Reservations. Better Business.</title>
+    <title>AratReserve — Booking &amp; Reservation Software for Businesses</title>
     <meta
       name="description"
-      content="Official corporate website of AratReserve Reservation Services, a Philippine-based SaaS technology company building focused reservation platforms."
+      content="AratReserve Reservation Services builds booking software for businesses across industries. Explore LockaCourt, our sports facility booking app in development."
     />
     <meta property="og:site_name" content="AratReserve Reservation Services" />
-    <meta property="og:title" content="AratReserve Reservation Services" />
+    <meta
+      property="og:title"
+      content="AratReserve — Booking &amp; Reservation Software for Businesses"
+    />
     <meta
       property="og:description"
-      content="Smarter Reservations. Better Business. Powering the future of reservations for Philippine businesses."
+      content="AratReserve Reservation Services builds booking software for businesses across industries. Explore LockaCourt, our sports facility booking app in development."
     />
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://aratreserve.com" />
+    <meta property="og:url" content="https://aratreserve.com/" />
+    <meta property="og:image" content="https://aratreserve.com/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
     <link rel="canonical" href="https://aratreserve.com/" />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="AratReserve — Booking &amp; Reservation Software for Businesses"
+    />
+    <meta
+      name="twitter:description"
+      content="AratReserve Reservation Services builds booking software for businesses across industries. Explore LockaCourt, our sports facility booking app in development."
+    />
+    <meta name="twitter:image" content="https://aratreserve.com/og-image.png" />
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
@@ -30,6 +45,47 @@
       href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..600;1,9..40,400&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap"
       rel="stylesheet"
     />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://aratreserve.com/#organization",
+            "name": "AratReserve Reservation Services",
+            "url": "https://aratreserve.com",
+            "logo": {
+              "@type": "ImageObject",
+              "url": "https://aratreserve.com/brand/aratreserve-logo.png",
+              "width": 1068,
+              "height": 200
+            },
+            "email": "support@aratreserve.com"
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://aratreserve.com/#website",
+            "name": "AratReserve Reservation Services",
+            "url": "https://aratreserve.com",
+            "publisher": {
+              "@id": "https://aratreserve.com/#organization"
+            }
+          },
+          {
+            "@type": "SoftwareApplication",
+            "@id": "https://lockacourt.com/#webapp",
+            "name": "LockaCourt",
+            "url": "https://lockacourt.com",
+            "applicationCategory": "BusinessApplication",
+            "operatingSystem": "Web",
+            "description": "Sports facility reservation and court scheduling application currently in development by AratReserve Reservation Services.",
+            "publisher": {
+              "@id": "https://aratreserve.com/#organization"
+            }
+          }
+        ]
+      }
+    </script>
   </head>
   <body class="bg-white text-slate-900 antialiased selection:bg-indigo-100 selection:text-indigo-900">
     <div id="root"></div>

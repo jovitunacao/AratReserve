@@ -1,26 +1,25 @@
 import {Menu, X} from 'lucide-react';
-import {useEffect, useRef, useState} from 'react';
-import {Link, NavLink, useLocation} from 'react-router-dom';
-import {LinkButton} from '@/src/components/ui/Button';
+import {type MouseEvent, useEffect, useRef, useState} from 'react';
+import {Link, useLocation, useNavigate} from 'react-router-dom';
 import {Logo} from '@/src/components/ui/Logo';
-import {COMPANY_SETTINGS, PRIMARY_NAV_ITEMS} from '@/src/data/defaults';
+import {HEADER_NAV_ITEMS, SITE_CONFIG} from '@/src/data/site';
 
 export function Navbar() {
-  const {pathname} = useLocation();
-  const [menuPath, setMenuPath] = useState<string | null>(null);
-  const mobileMenuOpen = menuPath === pathname;
+  const {pathname, hash} = useLocation();
+  const navigate = useNavigate();
+  const [menuOpen, setMenuOpen] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const firstMobileLinkRef = useRef<HTMLAnchorElement>(null);
 
   useEffect(() => {
-    if (!mobileMenuOpen) {
+    if (!menuOpen) {
       return;
     }
 
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
-        setMenuPath(null);
+        setMenuOpen(false);
         menuButtonRef.current?.focus();
       }
     };
@@ -28,14 +27,14 @@ export function Navbar() {
     const handlePointerDown = (event: PointerEvent) => {
       const target = event.target;
       if (target instanceof Node && !headerRef.current?.contains(target)) {
-        setMenuPath(null);
+        setMenuOpen(false);
       }
     };
 
     const desktopMediaQuery = window.matchMedia('(min-width: 768px)');
     const handleViewportChange = (event: MediaQueryListEvent) => {
       if (event.matches) {
-        setMenuPath(null);
+        setMenuOpen(false);
       }
     };
 
@@ -49,7 +48,26 @@ export function Navbar() {
       document.removeEventListener('pointerdown', handlePointerDown);
       desktopMediaQuery.removeEventListener('change', handleViewportChange);
     };
-  }, [mobileMenuOpen]);
+  }, [menuOpen]);
+
+  function handleSectionNav(event: MouseEvent<HTMLAnchorElement>, hashId?: string) {
+    setMenuOpen(false);
+    if (!hashId) {
+      return;
+    }
+
+    if (pathname === '/') {
+      event.preventDefault();
+      const target = document.getElementById(hashId);
+      if (target) {
+        target.scrollIntoView({behavior: 'smooth', block: 'start'});
+        window.history.replaceState(null, '', `/#${hashId}`);
+      }
+    } else {
+      event.preventDefault();
+      navigate(`/#${hashId}`);
+    }
+  }
 
   return (
     <header
@@ -60,8 +78,8 @@ export function Navbar() {
         {/* Zone 1: Official Corporate Logo */}
         <Link
           to="/"
-          onClick={() => setMenuPath(null)}
-          aria-label={`${COMPANY_SETTINGS.companyName} — Home`}
+          onClick={() => setMenuOpen(false)}
+          aria-label={`${SITE_CONFIG.companyName} — Home`}
           className="inline-flex shrink-0 items-center rounded-md py-1 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-indigo-600"
         >
           <Logo variant="full" size="md" priority />
@@ -69,41 +87,50 @@ export function Navbar() {
 
         {/* Zone 2: Concise single-line navigation links */}
         <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-7">
-          {PRIMARY_NAV_ITEMS.map((item) => (
-            <NavLink
-              key={item.to}
-              to={item.to}
-              className={({isActive}) =>
-                `relative py-1 text-sm font-medium whitespace-nowrap shrink-0 transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-indigo-600 ${
+          {HEADER_NAV_ITEMS.map((item) => {
+            const isActive =
+              (pathname === '/' && hash === `#${item.hashId}`) ||
+              (item.hashId === 'contact' && pathname === '/contact');
+
+            return (
+              <Link
+                key={item.to}
+                to={item.to}
+                onClick={(e) => handleSectionNav(e, item.hashId)}
+                className={`relative py-1 text-sm font-medium whitespace-nowrap shrink-0 transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-indigo-600 ${
                   isActive
                     ? 'text-indigo-700 underline decoration-indigo-600 decoration-2 underline-offset-8'
                     : 'text-slate-600 hover:text-slate-950 hover:underline hover:decoration-slate-300 hover:underline-offset-8'
-                }`
-              }
-            >
-              {item.label}
-            </NavLink>
-          ))}
+                }`}
+              >
+                {item.label}
+              </Link>
+            );
+          })}
         </nav>
 
-        {/* Zone 3: Single primary action + mobile drawer trigger */}
+        {/* Zone 3: Contact AratReserve CTA + mobile menu toggle */}
         <div className="flex items-center shrink-0">
           <div className="hidden md:block">
-            <LinkButton to="/contact" variant="primary" className="py-2 px-4 text-xs sm:text-sm">
-              Get in Touch
-            </LinkButton>
+            <Link
+              to="/#contact"
+              onClick={(e) => handleSectionNav(e, 'contact')}
+              className="inline-flex min-h-[40px] items-center justify-center rounded-lg bg-indigo-700 px-4 py-2 text-xs font-medium text-white whitespace-nowrap shrink-0 transition-colors hover:bg-indigo-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 sm:text-sm"
+            >
+              Contact AratReserve
+            </Link>
           </div>
 
           <button
             ref={menuButtonRef}
             type="button"
             className="inline-flex h-11 w-11 items-center justify-center rounded-lg text-slate-700 hover:bg-slate-100 hover:text-slate-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 md:hidden"
-            aria-expanded={mobileMenuOpen}
+            aria-expanded={menuOpen}
             aria-controls="mobile-navigation-drawer"
-            aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            onClick={() => setMenuPath((prev) => (prev === pathname ? null : pathname))}
+            aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            onClick={() => setMenuOpen((prev) => !prev)}
           >
-            {mobileMenuOpen ? (
+            {menuOpen ? (
               <X className="h-5 w-5" aria-hidden="true" />
             ) : (
               <Menu className="h-5 w-5" aria-hidden="true" />
@@ -113,40 +140,33 @@ export function Navbar() {
       </div>
 
       {/* Accessible mobile navigation panel */}
-      {mobileMenuOpen && (
+      {menuOpen && (
         <nav
           id="mobile-navigation-drawer"
           aria-label="Mobile navigation"
           className="border-t border-slate-200/80 bg-white px-4 pb-5 pt-3 md:hidden"
         >
           <div className="flex flex-col space-y-1">
-            {PRIMARY_NAV_ITEMS.map((item, idx) => (
-              <NavLink
+            {HEADER_NAV_ITEMS.map((item, idx) => (
+              <Link
                 key={item.to}
                 ref={idx === 0 ? firstMobileLinkRef : undefined}
                 to={item.to}
-                onClick={() => setMenuPath(null)}
-                className={({isActive}) =>
-                  `flex min-h-[44px] items-center rounded-lg px-3 text-base font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 ${
-                    isActive
-                      ? 'bg-indigo-50 text-indigo-700'
-                      : 'text-slate-700 hover:bg-slate-50 hover:text-slate-950'
-                  }`
-                }
+                onClick={(e) => handleSectionNav(e, item.hashId)}
+                className="flex min-h-[44px] items-center rounded-lg px-3 text-base font-medium text-slate-700 transition-colors hover:bg-slate-50 hover:text-slate-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
               >
                 {item.label}
-              </NavLink>
+              </Link>
             ))}
           </div>
           <div className="mt-4 border-t border-slate-200/80 pt-4">
-            <LinkButton
-              to="/contact"
-              variant="primary"
-              onClick={() => setMenuPath(null)}
-              className="w-full justify-center"
+            <Link
+              to="/#contact"
+              onClick={(e) => handleSectionNav(e, 'contact')}
+              className="inline-flex min-h-[44px] w-full items-center justify-center rounded-lg bg-indigo-700 px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-indigo-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
             >
-              Get in Touch
-            </LinkButton>
+              Contact AratReserve
+            </Link>
           </div>
         </nav>
       )}

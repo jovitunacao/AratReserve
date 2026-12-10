@@ -1,6 +1,7 @@
-import {ArrowLeft} from 'lucide-react';
-import {LinkButton} from '@/src/components/ui/Button';
+import {ArrowLeft, ArrowUpRight} from 'lucide-react';
+import {ExternalLinkButton, LinkButton} from '@/src/components/ui/Button';
 import {Section} from '@/src/components/ui/Section';
+import {LOCKACOURT_URLS, SITE_CONFIG} from '@/src/data/site';
 
 export function NotFoundPage() {
   return (
@@ -11,13 +12,18 @@ export function NotFoundPage() {
           This page could not be found.
         </h1>
         <p className="mt-4 text-base leading-relaxed text-slate-600">
-          The requested address does not match a page on AratReserve Reservation Services.
+          The requested page does not exist on {SITE_CONFIG.companyName}. You can return to the
+          homepage or visit LockaCourt to browse and book sports courts.
         </p>
-        <div className="mt-8">
+        <div className="mt-8 flex flex-wrap items-center gap-3.5">
           <LinkButton to="/" variant="primary">
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />
             <span>Return to Homepage</span>
           </LinkButton>
+          <ExternalLinkButton href={LOCKACOURT_URLS.home} variant="secondary">
+            <span>Explore LockaCourt</span>
+            <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+          </ExternalLinkButton>
         </div>
       </div>
     </Section>

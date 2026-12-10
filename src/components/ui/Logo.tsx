@@ -1,4 +1,4 @@
-import {COMPANY_SETTINGS} from '@/src/data/defaults';
+import {SITE_CONFIG} from '@/src/data/site';
 
 export type LogoVariant = 'full' | 'symbol';
 export type LogoSize = 'sm' | 'md' | 'lg';
@@ -27,7 +27,7 @@ const symbolSizeClasses: Record<LogoSize, string> = {
 export function Logo({
   variant = 'full',
   size = 'md',
-  alt = COMPANY_SETTINGS.companyName,
+  alt = SITE_CONFIG.companyName,
   decorative = false,
   priority = false,
   className = '',

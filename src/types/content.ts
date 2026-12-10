@@ -1,88 +1,22 @@
-export type ProductStatus =
-  | 'in_development'
-  | 'available'
-  | 'beta'
-  | 'planned'
-  | 'archived';
-
-export interface SiteNavItem {
+export interface NavItem {
   label: string;
   to: string;
+  hashId?: string;
 }
 
-export interface CompanySettings {
-  companyName: string;
-  shortName: string;
-  domain: string;
-  tagline: string;
-  country: string;
-  contactEmail: string | null;
-  businessAddress: string | null;
-}
-
-export interface ProductSummary {
-  slug: string;
-  name: string;
-  category: string;
-  status: ProductStatus;
-  statusLabel: string;
-  description: string;
-  highlights: string[];
-  externalUrl: string | null;
-  externalCtaLabel: string;
-}
-
-export interface IndustrySolution {
+export interface FaqItem {
   id: string;
-  name: string;
-  availabilityLabel: string;
-  summary: string;
-  productReference?: string;
+  question: string;
+  answer: string;
+  links?: Array<{
+    label: string;
+    href: string;
+    external?: boolean;
+  }>;
 }
 
-export interface CompanyAdvantage {
-  index: string;
+export interface PageSeoMetadata {
+  path: string;
   title: string;
   description: string;
-}
-
-export interface HomepageContent {
-  hero: {
-    eyebrow: string;
-    headline: string;
-    tagline: string;
-    description: string;
-    primaryCtaLabel: string;
-    primaryCtaTo: string;
-    secondaryCtaLabel: string;
-    secondaryCtaTo: string;
-  };
-  introduction: {
-    heading: string;
-    lead: string;
-    body: string;
-    principles: Array<{
-      title: string;
-      detail: string;
-    }>;
-  };
-  featuredProduct: ProductSummary;
-  industries: {
-    heading: string;
-    description: string;
-    items: IndustrySolution[];
-  };
-  advantages: {
-    heading: string;
-    description: string;
-    items: CompanyAdvantage[];
-  };
-  cta: {
-    heading: string;
-    description: string;
-    primaryLabel: string;
-    primaryTo: string;
-    secondaryLabel: string;
-    secondaryTo: string;
-  };
 }
