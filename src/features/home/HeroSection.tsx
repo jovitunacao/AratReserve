@@ -1,40 +1,34 @@
-import {ArrowDown} from 'lucide-react';
-import {Button} from '@/src/components/ui/Button';
+import {ArrowRight} from 'lucide-react';
+import {Link} from 'react-router-dom';
+import {LinkButton} from '@/src/components/ui/Button';
 import {Section} from '@/src/components/ui/Section';
 
 export function HeroSection() {
-  function scrollToProducts() {
-    const target = document.getElementById('products');
-    if (target) {
-      target.scrollIntoView({behavior: 'smooth', block: 'start'});
-      window.history.replaceState(null, '', '/#products');
-    }
-  }
-
   return (
-    <Section id="about" surface="warm" className="scroll-mt-16 pb-16 pt-12 sm:pb-20 sm:pt-16 lg:pb-24 lg:pt-20">
+    <Section surface="warm" className="pb-16 pt-12 sm:pb-20 sm:pt-16 lg:pb-24 lg:pt-20">
       <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-14">
         <div className="lg:col-span-6">
-          <h1 className="text-[clamp(2.25rem,4.2vw,3.75rem)] font-semibold leading-[1.06] tracking-tight text-[#09192D] [text-wrap:balance]">
-            We build booking apps for businesses.
+          <h1 className="text-[clamp(2.2rem,4vw,3.55rem)] font-semibold leading-[1.06] tracking-tight text-[#09192D] [text-wrap:balance]">
+            Affordable booking software for Philippine businesses.
           </h1>
 
           <p className="mt-5 max-w-xl text-base leading-relaxed text-slate-700 sm:text-lg">
-            AratReserve Reservation Services is a Philippine software company building reservation
-            apps tailored to how businesses manage appointments, classes, venue rentals, and
-            scheduled services online.
+            AratReserve builds booking apps that help businesses accept reservations online, manage
+            their schedules, and keep software costs low.
           </p>
 
-          <p className="mt-3 max-w-xl text-sm leading-relaxed text-slate-600">
-            Rather than forcing every business into one generic workflow, we focus on dedicated
-            booking software—starting with LockaCourt for sports facilities.
-          </p>
+          <div className="mt-8 flex flex-wrap items-center gap-5">
+            <LinkButton to="/products" variant="primary">
+              <span>Explore our products</span>
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </LinkButton>
 
-          <div className="mt-8">
-            <Button type="button" variant="primary" onClick={scrollToProducts}>
-              <span>See what we’re building</span>
-              <ArrowDown className="h-4 w-4" aria-hidden="true" />
-            </Button>
+            <Link
+              to="/about"
+              className="inline-flex min-h-[40px] items-center text-sm font-medium text-[#09192D] underline decoration-[#C9C3B8] underline-offset-4 transition-colors hover:text-[#3B42DF] hover:decoration-[#3B42DF] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#3B42DF]"
+            >
+              About AratReserve
+            </Link>
           </div>
         </div>
 
@@ -53,7 +47,7 @@ export function HeroSection() {
           </div>
           <figcaption className="mt-3 text-xs leading-relaxed text-slate-600 sm:text-sm">
             <span className="font-medium text-[#09192D]">LockaCourt by AratReserve</span> — Sports
-            facility booking application currently in development.
+            facility booking app currently in development.
           </figcaption>
         </figure>
       </div>

@@ -2,9 +2,11 @@ import {useEffect, useRef} from 'react';
 import {BrowserRouter, Route, Routes, useLocation} from 'react-router-dom';
 import {PageShell} from '@/src/components/layout/PageShell';
 import {HomePage} from '@/src/features/home/HomePage';
+import {AboutPage} from '@/src/features/pages/AboutPage';
 import {BookingHelpPage} from '@/src/features/pages/BookingHelpPage';
 import {ContactPage} from '@/src/features/pages/ContactPage';
 import {PrivacyPage} from '@/src/features/pages/PrivacyPage';
+import {ProductsPage} from '@/src/features/pages/ProductsPage';
 import {TermsPage} from '@/src/features/pages/TermsPage';
 import {NotFoundPage} from '@/src/features/placeholders/NotFoundPage';
 
@@ -46,6 +48,8 @@ export default function App() {
       <PageShell>
         <Routes>
           <Route path="/" element={<HomePage />} />
+          <Route path="/about" element={<AboutPage />} />
+          <Route path="/products" element={<ProductsPage />} />
           <Route path="/contact" element={<ContactPage />} />
           <Route path="/privacy" element={<PrivacyPage />} />
           <Route path="/terms" element={<TermsPage />} />

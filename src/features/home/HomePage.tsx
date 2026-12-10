@@ -1,7 +1,7 @@
 import {PageMeta} from '@/src/components/seo/PageMeta';
 import {ROUTE_SEO} from '@/src/data/site';
-import {BookingAppsSection} from '@/src/features/home/BookingAppsSection';
 import {ContactSection} from '@/src/features/home/ContactSection';
+import {FeaturedLockacourtSection} from '@/src/features/home/FeaturedLockacourtSection';
 import {HeroSection} from '@/src/features/home/HeroSection';
 
 export function HomePage() {
@@ -9,7 +9,7 @@ export function HomePage() {
     <>
       <PageMeta meta={ROUTE_SEO.home} />
       <HeroSection />
-      <BookingAppsSection />
+      <FeaturedLockacourtSection />
       <ContactSection />
     </>
   );

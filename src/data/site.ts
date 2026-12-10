@@ -1,4 +1,4 @@
-import type {BookingAppTab, NavItem, PageSeoMetadata} from '@/src/types/content';
+import type {ClientWorkItem, NavItem, PageSeoMetadata, RoadmapItem} from '@/src/types/content';
 
 export const SITE_CONFIG = {
   companyName: 'AratReserve Reservation Services',
@@ -20,15 +20,15 @@ export const LOCKACOURT_URLS = {
 } as const;
 
 export const HEADER_NAV_ITEMS: NavItem[] = [
-  {label: 'About', to: '/#about', hashId: 'about'},
-  {label: 'Products', to: '/#products', hashId: 'products'},
+  {label: 'About', to: '/about'},
+  {label: 'Products', to: '/products'},
 ];
 
 export const FOOTER_LINKS = {
   company: [
     {label: 'Home', to: '/', external: false},
-    {label: 'About', to: '/#about', external: false},
-    {label: 'Products', to: '/#products', external: false},
+    {label: 'About', to: '/about', external: false},
+    {label: 'Products', to: '/products', external: false},
     {label: 'Contact', to: '/contact', external: false},
   ],
   product: [
@@ -44,65 +44,67 @@ export const FOOTER_LINKS = {
   ],
 } as const;
 
-export const BOOKING_APPS: BookingAppTab[] = [
+export const LOCKACOURT_PRODUCT = {
+  title: 'LockaCourt',
+  status: 'Currently in Development',
+  summary:
+    'LockaCourt is AratReserve’s sports facility booking app for the Philippine market. It gives court operators an affordable way to publish schedules and organize reservations, while letting players check court availability and book playing time online.',
+  highlights: [
+    {
+      title: 'For facility operators',
+      detail:
+        'Publish court availability, organize reservations in one schedule, and verify player check-ins. Each participating venue manages its own courts and provides physical facility access.',
+    },
+    {
+      title: 'For players',
+      detail:
+        'Browse participating courts, reserve available hours online, and look up booking references and digital passes on LockaCourt.',
+    },
+  ],
+  imageSrc: '/src/assets/images/editorial_sports_court_1796912832548.jpg',
+  imageAlt: 'Daylit indoor pickleball and tennis courts arranged for scheduled court bookings',
+} as const;
+
+export const CLIENT_WORK: ClientWorkItem[] = [
   {
-    id: 'lockacourt',
-    label: 'LockaCourt',
-    status: 'Currently in Development',
-    summary:
-      'LockaCourt is our sports facility booking application. It helps independent court operators publish court schedules and organize reservations, while giving players a clear way to check open court availability and book playing time online.',
-    highlights: [
-      {
-        title: 'For facility operators',
-        detail:
-          'Publish court availability, manage reservations in one schedule, and verify player check-ins. Each participating venue manages its own courts and provides physical facility access.',
-      },
-      {
-        title: 'For players',
-        detail:
-          'Browse participating courts, reserve available hours online, and look up booking references and digital passes on LockaCourt.',
-      },
-    ],
-    isLiveProduct: true,
-    externalUrl: LOCKACOURT_URLS.home,
-    externalLabel: 'Visit LockaCourt',
-    secondaryExternalUrl: LOCKACOURT_URLS.findBooking,
-    secondaryExternalLabel: 'Find a Booking',
-    imageSrc: '/src/assets/images/editorial_sports_court_1796912832548.jpg',
-    imageAlt: 'Daylit indoor pickleball and tennis courts arranged for scheduled court bookings',
+    title: 'Clinic Booking System',
+    description:
+      'A private booking application AratReserve developed for a clinic client to support appointment scheduling.',
   },
   {
-    id: 'clinic-booking',
-    label: 'Clinic Booking',
-    status: 'Planned',
-    summary:
-      'Help clinics manage appointment requests, staff schedules, and available time slots.',
-    isLiveProduct: false,
+    title: 'Salon Booking System',
+    description:
+      'A private booking application AratReserve developed for a salon client to support service appointments.',
   },
+];
+
+export const PRODUCT_ROADMAP: RoadmapItem[] = [
   {
-    id: 'salon-booking',
-    label: 'Salon Booking',
+    title: 'Car Rental Booking',
     status: 'Planned',
-    summary:
-      'Let clients choose a service and stylist while the salon manages appointments in a shared calendar.',
-    isLiveProduct: false,
-  },
-  {
-    id: 'car-rental-booking',
-    label: 'Car Rental Booking',
-    status: 'Planned',
-    summary:
-      'Let renters choose pickup and return dates while operators manage vehicle availability and reservations.',
-    isLiveProduct: false,
+    description:
+      'Planned booking software intended to help renters choose pickup and return dates while operators manage vehicle availability and reservations.',
   },
 ];
 
 export const ROUTE_SEO: Record<string, PageSeoMetadata> = {
   home: {
     path: '/',
-    title: 'AratReserve — Booking Apps for Businesses',
+    title: 'AratReserve — Affordable Booking Software for Philippine Businesses',
     description:
-      'AratReserve Reservation Services builds booking software for reservations, appointments, and scheduled services. Explore LockaCourt, our sports facility app in development.',
+      'AratReserve builds affordable booking apps that help Philippine businesses accept reservations online, manage schedules, and keep software costs low.',
+  },
+  about: {
+    path: '/about',
+    title: 'About — AratReserve Reservation Services',
+    description:
+      'Learn why AratReserve Reservation Services started, our mission and vision, and how we build affordable booking software for Philippine businesses.',
+  },
+  products: {
+    path: '/products',
+    title: 'Products & Client Work — AratReserve Reservation Services',
+    description:
+      'Explore LockaCourt for sports facilities, selected private booking applications for clinics and salons, and upcoming booking software on our roadmap.',
   },
   contact: {
     path: '/contact',

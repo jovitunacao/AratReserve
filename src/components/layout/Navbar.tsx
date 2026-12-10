@@ -1,12 +1,11 @@
 import {Menu, X} from 'lucide-react';
-import {type MouseEvent, useEffect, useRef, useState} from 'react';
-import {Link, useLocation, useNavigate} from 'react-router-dom';
+import {useEffect, useRef, useState} from 'react';
+import {Link, useLocation} from 'react-router-dom';
 import {Logo} from '@/src/components/ui/Logo';
 import {HEADER_NAV_ITEMS, SITE_CONFIG} from '@/src/data/site';
 
 export function Navbar() {
-  const {pathname, hash} = useLocation();
-  const navigate = useNavigate();
+  const {pathname} = useLocation();
   const [menuOpen, setMenuOpen] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
@@ -50,25 +49,6 @@ export function Navbar() {
     };
   }, [menuOpen]);
 
-  function handleSectionNav(event: MouseEvent<HTMLAnchorElement>, hashId?: string) {
-    setMenuOpen(false);
-    if (!hashId) {
-      return;
-    }
-
-    if (pathname === '/') {
-      event.preventDefault();
-      const target = document.getElementById(hashId);
-      if (target) {
-        target.scrollIntoView({behavior: 'smooth', block: 'start'});
-        window.history.replaceState(null, '', `/#${hashId}`);
-      }
-    } else {
-      event.preventDefault();
-      navigate(`/#${hashId}`);
-    }
-  }
-
   return (
     <header
       ref={headerRef}
@@ -86,13 +66,13 @@ export function Navbar() {
 
         <nav aria-label="Primary navigation" className="hidden items-center gap-8 md:flex">
           {HEADER_NAV_ITEMS.map((item) => {
-            const isActive = pathname === '/' && hash === `#${item.hashId}`;
+            const isActive = pathname === item.to;
 
             return (
               <Link
                 key={item.to}
                 to={item.to}
-                onClick={(e) => handleSectionNav(e, item.hashId)}
+                aria-current={isActive ? 'page' : undefined}
                 className={`relative py-1 text-sm font-medium whitespace-nowrap shrink-0 transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#3B42DF] ${
                   isActive
                     ? 'text-[#3B42DF] underline decoration-[#3B42DF] decoration-2 underline-offset-8'
@@ -108,8 +88,8 @@ export function Navbar() {
         <div className="flex shrink-0 items-center">
           <div className="hidden md:block">
             <Link
-              to="/#contact"
-              onClick={(e) => handleSectionNav(e, 'contact')}
+              to="/contact"
+              aria-current={pathname === '/contact' ? 'page' : undefined}
               className="inline-flex min-h-[40px] items-center justify-center rounded-lg bg-[#3B42DF] px-4 py-2 text-sm font-medium text-white whitespace-nowrap shrink-0 transition-colors hover:bg-[#2E34C4] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3B42DF]"
             >
               Contact
@@ -141,22 +121,31 @@ export function Navbar() {
           className="border-t border-[#E5E2DC] bg-[#FAF8F4] px-4 pb-5 pt-3 md:hidden"
         >
           <div className="flex flex-col space-y-1">
-            {HEADER_NAV_ITEMS.map((item, idx) => (
-              <Link
-                key={item.to}
-                ref={idx === 0 ? firstMobileLinkRef : undefined}
-                to={item.to}
-                onClick={(e) => handleSectionNav(e, item.hashId)}
-                className="flex min-h-[44px] items-center rounded-lg px-3 text-base font-medium text-[#09192D] transition-colors hover:bg-[#EFECE6] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3B42DF]"
-              >
-                {item.label}
-              </Link>
-            ))}
+            {HEADER_NAV_ITEMS.map((item, idx) => {
+              const isActive = pathname === item.to;
+
+              return (
+                <Link
+                  key={item.to}
+                  ref={idx === 0 ? firstMobileLinkRef : undefined}
+                  to={item.to}
+                  aria-current={isActive ? 'page' : undefined}
+                  onClick={() => setMenuOpen(false)}
+                  className={`flex min-h-[44px] items-center rounded-lg px-3 text-base font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3B42DF] ${
+                    isActive
+                      ? 'bg-[#EFECE6] text-[#3B42DF]'
+                      : 'text-[#09192D] hover:bg-[#EFECE6]'
+                  }`}
+                >
+                  {item.label}
+                </Link>
+              );
+            })}
           </div>
           <div className="mt-4 border-t border-[#E5E2DC] pt-4">
             <Link
-              to="/#contact"
-              onClick={(e) => handleSectionNav(e, 'contact')}
+              to="/contact"
+              onClick={() => setMenuOpen(false)}
               className="inline-flex min-h-[44px] w-full items-center justify-center rounded-lg bg-[#3B42DF] px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#2E34C4] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3B42DF]"
             >
               Contact

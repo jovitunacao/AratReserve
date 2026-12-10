@@ -6,10 +6,26 @@ const SITE_URL = 'https://aratreserve.com';
 const ROUTES = [
   {
     path: '/',
-    title: 'AratReserve — Booking Apps for Businesses',
+    title: 'AratReserve — Affordable Booking Software for Philippine Businesses',
     description:
-      'AratReserve Reservation Services builds booking software for reservations, appointments, and scheduled services. Explore LockaCourt, our sports facility app in development.',
+      'AratReserve builds affordable booking apps that help Philippine businesses accept reservations online, manage schedules, and keep software costs low.',
     priority: '1.0',
+    changefreq: 'weekly',
+  },
+  {
+    path: '/about',
+    title: 'About — AratReserve Reservation Services',
+    description:
+      'Learn why AratReserve Reservation Services started, our mission and vision, and how we build affordable booking software for Philippine businesses.',
+    priority: '0.9',
+    changefreq: 'monthly',
+  },
+  {
+    path: '/products',
+    title: 'Products & Client Work — AratReserve Reservation Services',
+    description:
+      'Explore LockaCourt for sports facilities, selected private booking applications for clinics and salons, and upcoming booking software on our roadmap.',
+    priority: '0.9',
     changefreq: 'weekly',
   },
   {
